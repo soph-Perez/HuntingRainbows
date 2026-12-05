@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-berry: #9c2458; 
+  --color-berry-dark: #7d1a45;
+  --color-ink: #4a2436; 
+  --color-muted: #7a5566; 
+  --color-blush: #fdeef2; 
+  --color-blush-deep: #fbdde6; 
+  --color-petal: #f2bfd0; 
+  --color-cream: #fffafb; 
+  --color-sky: #a8d8f6; 
+  --color-sky-ink: #24597d;
+  --color-leaf: #3f7a35; 
+
+  --font-display: var(--font-grandstander), "Comic Sans MS", cursive;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Page Background */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fde6ee;
+  background-image: radial-gradient(#f7c8d7 1px, transparent 1px);
+  background-size: 14px 14px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.scallop-edge {
+  height: 10px;
+  background: radial-gradient(circle at 10px 0, #f6bfd1 9px, transparent 10px) repeat-x;
+  background-size: 20px 10px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Resuable Components */
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-petal bg-blush;
+  }
+
+  .card-dashed {
+    @apply rounded-2xl border border-dashed border-petal bg-cream;
+  }
+
+  .gingham {
+    background-color: #fdeef2;
+    background-image:
+      linear-gradient(90deg, rgba(242, 191, 208, 0.45) 50%, transparent 50%),
+      linear-gradient(rgba(242, 191, 208, 0.45) 50%, transparent 50%);
+    background-size: 12px 12px;
+  }
+
+  .rainbow-bar {
+    background: linear-gradient(
+      90deg,
+      #fbd3e0,
+      #fde2c4,
+      #fdf5c4,
+      #d9f5c8,
+      #cde9fb,
+      #e3d6fb,
+      #fbd3e0
+    );
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-berry px-4 py-1.5 text-xs font-bold text-white transition hover:bg-berry-dark;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-dashed border-berry/50 bg-white px-4 py-1.5 text-xs font-bold text-berry transition hover:bg-blush;
+  }
+
+  /* Pills*/
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full border border-petal bg-white px-3 py-1 text-xs font-semibold text-ink transition hover:bg-blush-deep;
+  }
+  .pill-active {
+    @apply border-berry bg-berry text-white hover:bg-berry-dark;
+  }
+
+  /* Form controls */
+  .field {
+    @apply w-full rounded-full border border-petal bg-white px-3 py-1.5 text-xs text-ink outline-none placeholder:text-muted/70 focus:border-berry;
+  }
+  .field-label {
+    @apply mb-1 block text-[11px] font-bold text-ink;
+  }
+
+  /* Data tables (home, leaderboard, profile) */
+  .table-hr {
+    @apply w-full overflow-hidden rounded-2xl border border-petal bg-white text-xs;
+  }
+  .table-hr th {
+    @apply bg-blush-deep px-4 py-2.5 text-left font-bold text-ink;
+  }
+  .table-hr td {
+    @apply border-t border-blush-deep px-4 py-2.5;
+  }
+
+  .heading {
+    @apply font-display text-berry;
+  }
 }

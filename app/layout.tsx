@@ -1,25 +1,43 @@
 import type { Metadata } from "next";
+import { DM_Mono, Grandstander, Nunito } from "next/font/google";
 import "./globals.css";
-// import Navbar from "@/components/Navbar";
-// import Footer from "@/components/Footer";
+import SiteHeader from "@/components/SiteHeader";
+import NavBar from "@/components/NavBar";
+import Sidebar from "@/components/Sidebar";
+import SiteFooter from "@/components/SiteFooter";
+
+const display = Grandstander({ subsets: ["latin"], variable: "--font-grandstander" });
+const body = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
-  title: "Hunting Rainbows",
+  title: {
+    default: "Hunting Rainbows",
+    template: "%s — Hunting Rainbows", 
+  },
   description: "A platform that displays mystical creatures up for ransom",
 };
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-        {/* <Navbar /> */}
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-          {children}
-        </main>
-        {/* <Footer /> */}
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body className="min-h-screen">
+        <div className="scallop-edge" aria-hidden />
+        <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
+          <div className="space-y-4 rounded-3xl border border-petal bg-white p-4 shadow-sm sm:p-6">
+            <SiteHeader />
+            <NavBar />
+
+            <div className="grid gap-4 md:grid-cols-[200px_1fr]">
+              <Sidebar />
+              <main className="min-w-0">{children}</main>
+            </div>
+
+            <SiteFooter />
+          </div>
+        </div>
+        <div className="scallop-edge rotate-180" aria-hidden />
       </body>
     </html>
   );
-};
-
-export default RootLayout;
+}

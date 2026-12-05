@@ -1,12 +1,47 @@
-// import Link from "next/link";
+import Link from "next/link";
+import CreatureCard from "@/components/CreatureCard";
+import LeaderboardTable from "@/components/LeaderboardTable";
+import { creatures, getCreature, hunters } from "@/lib/data";
+
+// Which creatures to feature on the home page (wireframe order)
+const featured = ["dewdrop-sprite", "cloudberry-griffin", "strawberry-kitsune"]
+  .map(getCreature)
+  .filter((c) => c !== undefined);
 
 export default function HomePage() {
   return (
-    <section className="py-16 text-center">
-      <h1 className="text-4xl font-bold">Hunting Rainbows</h1>
-      <p className="mx-auto mt-4 max-w-xl text-slate-600">
-        Hunting Rainbows
-      </p>
-    </section>
+    <div className="space-y-5">
+      {/* Welcome banner */}
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-berry/40 bg-blush p-5">
+        <div>
+          <h2 className="heading text-2xl">Welcome to Hunting Rainbows</h2>
+          <p className="text-xs font-semibold text-ink">
+            Research mythical creatures, explore habitats, and take on active bounties.
+          </p>
+        </div>
+        <Link href="/creatures" className="btn-primary py-2">Explore World Map</Link>
+      </section>
+
+      {/* Featured creatures */}
+      <section className="space-y-3">
+        <div className="flex items-baseline justify-between">
+          <h2 className="heading text-lg">Creatures to Discover</h2>
+          <Link href="/creatures" className="text-xs font-semibold text-sky-ink hover:underline">
+            Browse all {creatures.length} creatures →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+          {featured.map((c) => (
+            <CreatureCard key={c.slug} creature={c} />
+          ))}
+        </div>
+      </section>
+
+      {/* Top 4 hunters */}
+      <section className="space-y-3">
+        <h2 className="heading text-lg">Top Hunters</h2>
+        <LeaderboardTable hunters={hunters.slice(0, 4)} />
+      </section>
+    </div>
   );
 }
