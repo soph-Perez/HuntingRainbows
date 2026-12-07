@@ -58,7 +58,7 @@ export default function NavBar() {
           <li>
             <Link
               href="/login"
-              className={`pill border-berry/40 text-berry ${isActive("/login") ? "pill-active" : ""}`}
+              className={`pill ${isActive("/login") ? "pill-active" : "border-berry/40 text-berry"}`}
             >
               Log In
             </Link>
