@@ -2,6 +2,8 @@
 
 import FallbackImage from "./FallbackImage";
 import { activeBountyCount } from "@/lib/data";
+import { Suspense } from "react";
+import AuthStatus from "./AuthStatus";
 
 export default function SiteHeader() {
   return (
@@ -19,17 +21,22 @@ export default function SiteHeader() {
             sizes="(max-width: 1024px) 100vw, 1024px"
           />
         </div>
-
         <div className="flex flex-wrap items-end justify-between gap-2 px-5 py-4">
           <div>
             <h1 className="heading text-3xl tracking-wide">HUNTING RAINBOWS</h1>
             <p className="mt-1 text-xs font-semibold text-ink">
-              Mythical Creature Field Guide, Habitat Atlas &amp; Cozy Bounty Board
+              Mythical Creature Field Guide, Habitat Atlas &amp; Cozy Bounty
+              Board
             </p>
           </div>
-          <span className="rounded-full border border-petal bg-blush px-3 py-0.5 text-[10px] font-semibold text-berry">
-            ✧ {activeBountyCount} Active Bounties
-          </span>
+          <div className="flex items-center gap-3">
+            <Suspense fallback={null}>
+              <AuthStatus />
+            </Suspense>
+            <span className="rounded-full border border-petal bg-blush px-3 py-0.5 text-[10px] font-semibold text-berry">
+              ✧ {activeBountyCount} Active Bounties
+            </span>
+          </div>
         </div>
       </div>
     </header>
