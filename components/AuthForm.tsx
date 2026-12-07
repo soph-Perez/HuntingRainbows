@@ -7,7 +7,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AuthForm() {
@@ -34,6 +33,7 @@ export default function AuthForm() {
       setError(error.message);
       return;
     }
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = "/profile";
   }
 
