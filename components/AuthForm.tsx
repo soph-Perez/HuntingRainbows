@@ -11,7 +11,6 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AuthForm() {
-  const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,8 +34,7 @@ export default function AuthForm() {
       setError(error.message);
       return;
     }
-    router.push("/profile");
-    router.refresh();
+    window.location.href = "/profile";
   }
 
   const input = "w-full rounded-xl border border-petal px-3 py-2 text-sm";
