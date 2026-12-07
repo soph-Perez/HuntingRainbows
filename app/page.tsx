@@ -1,12 +1,42 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import CreatureCard from "@/components/CreatureCard";
 import LeaderboardTable from "@/components/LeaderboardTable";
-import { creatures, getCreature, hunters } from "@/lib/data";
+import { hunters } from "@/lib/data";
+import { getCreatures } from "@/lib/queries";
 
 // Which creatures to feature on the home page (wireframe order)
-const featured = ["dewdrop-sprite", "cloudberry-griffin", "strawberry-kitsune"]
-  .map(getCreature)
-  .filter((c) => c !== undefined);
+const featuredSlugs = [
+  "dewdrop-sprite",
+  "cloudberry-griffin",
+  "strawberry-kitsune",
+];
+
+async function FeaturedCreatures() {
+  const creatures = await getCreatures();
+  const featured = featuredSlugs
+    .map((slug) => creatures.find((c) => c.slug === slug))
+    .filter((c) => c !== undefined);
+
+  return (
+    <section className="space-y-3">
+      <div className="flex items-baseline justify-between">
+        <h2 className="heading text-lg">Creatures to Discover</h2>
+        <Link
+          href="/creatures"
+          className="text-xs font-semibold text-sky-ink hover:underline"
+        >
+          Browse all {creatures.length} creatures →
+        </Link>
+      </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {featured.map((c) => (
+          <CreatureCard key={c.slug} creature={c} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -16,26 +46,21 @@ export default function HomePage() {
         <div>
           <h2 className="heading text-2xl">Welcome to Hunting Rainbows</h2>
           <p className="text-xs font-semibold text-ink">
-            Research mythical creatures, explore habitats, and take on active bounties.
+            Research mythical creatures, explore habitats, and take on active
+            bounties.
           </p>
         </div>
-        <Link href="/creatures" className="btn-primary py-2">Explore World Map</Link>
+        <Link href="/creatures" className="btn-primary py-2">
+          Explore World Map
+        </Link>
       </section>
 
       {/* Featured creatures */}
-      <section className="space-y-3">
-        <div className="flex items-baseline justify-between">
-          <h2 className="heading text-lg">Creatures to Discover</h2>
-          <Link href="/creatures" className="text-xs font-semibold text-sky-ink hover:underline">
-            Browse all {creatures.length} creatures →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {featured.map((c) => (
-            <CreatureCard key={c.slug} creature={c} />
-          ))}
-        </div>
-      </section>
+      <Suspense
+        fallback={<p className="text-xs text-muted">Loading creatures...</p>}
+      >
+        <FeaturedCreatures />
+      </Suspense>
 
       {/* Top 4 hunters */}
       <section className="space-y-3">

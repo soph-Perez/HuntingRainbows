@@ -4,6 +4,7 @@ import FallbackImage from "./FallbackImage";
 import { activeBountyCount } from "@/lib/data";
 import { Suspense } from "react";
 import AuthStatus from "./AuthStatus";
+import ActiveBountyCount, { ActiveBountyFallback } from "./ActiveBountyCount";
 
 export default function SiteHeader() {
   return (
@@ -33,9 +34,9 @@ export default function SiteHeader() {
             <Suspense fallback={null}>
               <AuthStatus />
             </Suspense>
-            <span className="rounded-full border border-petal bg-blush px-3 py-0.5 text-[10px] font-semibold text-berry">
-              ✧ {activeBountyCount} Active Bounties
-            </span>
+            <Suspense fallback={<ActiveBountyFallback />}>
+              <ActiveBountyCount />
+            </Suspense>
           </div>
         </div>
       </div>
