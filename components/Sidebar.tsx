@@ -30,7 +30,7 @@ export default function Sidebar() {
 
       {/* Guild Menu */}
       <section className="gingham rounded-2xl border border-petal p-3">
-        <h2 className="mx-auto mb-2 w-fit rounded-full border border-petal bg-white px-6 py-0.5 font-display text-sm text-berry">
+        <h2 className="mx-auto mb-2 w-fit rounded-full border border-petal bg-white px-6 py-0.5 font-display text-base text-berry">
           Guild Menu
         </h2>
         <ul className="space-y-1.5">
@@ -50,12 +50,12 @@ export default function Sidebar() {
 
       {showExtras && (
         <section className="card-dashed p-3">
-          <h2 className="mb-2 font-display text-sm text-sky-ink">Quick Links</h2>
+          <h2 className="mb-2 font-display text-base text-sky-ink">Quick Links</h2>
           <div className="flex flex-wrap gap-1.5">
             {quickLinks.map((q) => (
               <span
                 key={q}
-                className="rounded-full border border-petal bg-blush px-2 py-0.5 text-[10px] font-semibold text-berry"
+                className="rounded-full border border-petal bg-blush px-2 py-0.5 text-xs font-semibold text-berry"
               >
                 {q}
               </span>
@@ -66,19 +66,19 @@ export default function Sidebar() {
 
       {!isCompact && (
         <section className="panel p-3">
-          <h2 className="mb-1 flex items-center justify-between font-display text-sm text-berry">
+          <h2 className="mb-1 flex items-center justify-between font-display text-base text-berry">
             Notices &amp; Updates
             <span className="h-2 w-2 rounded-full bg-berry" aria-hidden />
           </h2>
-          <p className="text-[11px] leading-snug text-ink">
+          <p className="text-sm leading-snug text-ink">
             {isBounties ? notices.bounties : notices.default}
           </p>
         </section>
       )}
 
       {showExtras && (
-        <section className="flex items-center gap-2 rounded-2xl border border-petal bg-white p-3 text-[11px]">
-          <span className="grid h-4 w-4 place-items-center rounded-full border border-ink text-[9px]">
+        <section className="flex items-center gap-2 rounded-2xl border border-petal bg-white p-3 text-sm">
+          <span className="grid h-4 w-4 place-items-center rounded-full border border-ink text-[0.5625rem]">
             ?
           </span>
           <div>
