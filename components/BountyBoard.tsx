@@ -1,8 +1,12 @@
+// Name: Christian and Hajira | Date: 2026-12-08
+// Description: Bounty board with filters, search, sorting and pagination. Input: the list of bounties and creatures from the server, plus the user's filter choices.
+// Processing: matches each bounty to its creature, filters and sorts the results, loads the user's accepted bounties from /api/accepted-bounties, and saves new acceptances with a POST request.
+// output: a paginated list of bounty cards whose 'Accept' button stays saved after refresh.
 // Filters + list + pagination for the Bounties page
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import FallbackImage from "./FallbackImage";
 import Pagination from "./Pagination";
@@ -21,6 +25,49 @@ export default function BountyBoard({ bounties, creatures, activeCount }: Props)
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [accepted, setAccepted] = useState<number[]>([]);
+
+  const [message, setMessage] = useState("");
+
+  // on load, ask the database which bounties the user has already accepted
+  useEffect(() => {
+    async function loadAccepted() {
+      try {
+        const res = await fetch("/api/accepted-bounties");
+        if (!res.ok) return; // not logged in, so nothing is accepted
+        const data = await res.json();
+        console.log("accepted-bounties response:", data); // check the shape here
+        const list = Array.isArray(data) ? data : [];
+        const ids = list.map((item: number | { bounty_id: number }) =>
+          typeof item === "number" ? item : item.bounty_id
+        );
+        setAccepted(ids);
+      } catch {
+        // ignore.. buttons just show "Accept Bounty"
+      }
+    }
+    loadAccepted();
+  }, []);
+
+  // save an accepted bounty to the database
+  async function acceptBounty(id: number) {
+    setMessage("");
+    try {
+      const res = await fetch("/api/accepted-bounties", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bounty_id: id }),
+      });
+      if (res.ok) {
+        setAccepted((a) => [...a, id]); // update the button instantly
+      } else if (res.status === 401) {
+        setMessage("Please log in to accept bounties.");
+      } else {
+        setMessage("Could not accept that bounty. Try again.");
+      }
+    } catch {
+      setMessage("Network error. Try again.");
+    }
+  }
 
   // Matches each bounty with its creature, then filters and sorts the results
   const rows = useMemo(() => {
@@ -124,6 +171,8 @@ export default function BountyBoard({ bounties, creatures, activeCount }: Props)
         </div>
       </section>
 
+      {message && <p className="text-[11px] font-bold text-berry">{message}</p>}
+    
       <ul className="space-y-3">
         {visible.map((b) => {
           const isAccepted = accepted.includes(b.id);
@@ -152,7 +201,7 @@ export default function BountyBoard({ bounties, creatures, activeCount }: Props)
                 <button
                   className="btn-primary py-2"
                   disabled={isAccepted}
-                  onClick={() => setAccepted((a) => [...a, b.id])}
+                  onClick={() => acceptBounty(b.id)}
                 >
                   {isAccepted ? "✓ Accepted" : "Accept Bounty"}
                 </button>
