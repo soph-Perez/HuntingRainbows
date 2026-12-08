@@ -29,7 +29,7 @@ export default async function ProfilePage() {
 
   const balance = profile?.balance ?? 0;
   const hunts = profile?.hunts ?? 0;
-  const name = profile?.username ?? profile?.display_name ?? user.email ?? "Hunter";
+  const name = profile?.name || user.email || "Hunter";
   const memberSince = new Date(user.created_at).toLocaleDateString();
 
   // 3. achievements are earned automatically from real numbers
