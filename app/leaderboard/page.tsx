@@ -1,4 +1,11 @@
+// Name: Hajira | Date: 2026-12-08
+// Description: The /leaderboard page, ranking hunters by approved hunts and rewards earned.
+// Input: the top 50 rows of the Supabase profiles table, plus the current login session (if any).
+// Processing: sorts hunters by hunts and then balance, works out each guild class from the hunt count,
+// finds the logged-in hunter's rank, and picks the top three for the podium.
+// Output: a podium of the top three, a "Your Rank" label, and the full leaderboard table.
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import LeaderboardTable from "@/components/LeaderboardTable";
 import { createClient } from "@/lib/supabase/server";
 import { formatG } from "@/lib/format";
@@ -8,15 +15,24 @@ export const metadata: Metadata = { title: "Leaderboard" };
 
 const podiumLabels = ["#1 Gold Star", "#2 Silver Bell", "#3 Clover Ribbon"];
 
-
 // guild class is worked out from approved hunts (not stored in the database)
-function getGuildClass(hunts: number): Hunter["guildClass"] {  if (hunts >= 30) return "S-Class";
+function getGuildClass(hunts: number): Hunter["guildClass"] {
+  if (hunts >= 30) return "S-Class";
   if (hunts >= 20) return "A-Class";
   if (hunts >= 10) return "B-Class";
   return "C-Class";
 }
 
-export default async function LeaderboardPage() {
+// The page itself is static; the data part streams in behind a Suspense boundary
+export default function LeaderboardPage() {
+  return (
+    <Suspense fallback={<p className="text-xs text-muted">Loading leaderboard...</p>}>
+      <LeaderboardContent />
+    </Suspense>
+  );
+}
+
+async function LeaderboardContent() {
   const supabase = await createClient();
 
   // who is logged in? (can be nobody)
@@ -59,7 +75,7 @@ export default async function LeaderboardPage() {
       <section className="grid gap-3 sm:grid-cols-3">
         {podium.map((h, i) => (
           <div
-            key={h.name}
+            key={h.id}
             className={`rounded-2xl bg-white p-4 text-center ${
               i === 0 ? "border-2 border-berry/70" : "border border-dashed border-petal"
             }`}
