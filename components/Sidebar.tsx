@@ -10,7 +10,7 @@ import { notices } from "@/lib/data";
 const guildMenu = [
   { href: "/creatures", label: "Creature Atlas" },
   { href: "/bounties", label: "Bounty Board" },
-  { href: "/profile", label: "Submit Hunt Proof" }, // TODO: no page yet
+  { href: "/submit-hunt", label: "Submit Hunt Proof" },
   { href: "#", label: "Hunter F.A.Q." }, // TODO: no page yet
 ];
 
