@@ -1,7 +1,9 @@
-// Circular avatar with a double pink ring
-
+// Name: Christian | Date: 2026-12-08
+// Description: Circular avatar with a double pink ring.
+// Input: an optional size in pixels.
+// Processing: shows the default hunter avatar image, or a strawberry emoji if the image fails.
+// Output: a round avatar image.
 import FallbackImage from "./FallbackImage";
-import { currentHunter } from "@/lib/data";
 
 export default function Avatar({ size = 52 }: { size?: number }) {
   return (
@@ -10,8 +12,8 @@ export default function Avatar({ size = 52 }: { size?: number }) {
       style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
     >
       <FallbackImage
-        src={currentHunter.avatar}
-        alt={`${currentHunter.name} avatar`}
+        src="/images/avatar.png"
+        alt="Hunter avatar"
         fallback="🍓"
         sizes={`${size}px`}
       />
