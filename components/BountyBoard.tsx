@@ -83,12 +83,12 @@ export default function BountyBoard({ bounties, creatures, activeCount }: Props)
       <section className="panel p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="heading text-2xl">Active Bounties</h2>
-            <p className="text-[11px] text-ink">
+            <h2 className="heading text-3xl">Active Bounties</h2>
+            <p className="text-sm text-ink">
               Browse open guild contracts and accept bounties to earn Raindrops.
             </p>
           </div>
-          <p className="font-mono text-[10px] text-muted">{activeCount} active contracts</p>
+          <p className="font-mono text-xs text-muted">{activeCount} active contracts</p>
         </div>
 
         <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_1.6fr]">
@@ -137,14 +137,14 @@ export default function BountyBoard({ bounties, creatures, activeCount }: Props)
                 <div className="flex flex-wrap items-center gap-1.5">
                   <h3 className="font-display text-sm text-berry">Target: {b.creature.name}</h3>
                   <RankBadge rank={b.creature.rank} />
-                  <span className="rounded-full bg-leaf px-2 py-0.5 text-[10px] font-bold text-white">
+                  <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">
                     {b.status}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-ink">
+                <p className="mt-0.5 text-sm text-ink">
                   {b.creature.origin} • {b.task}
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] text-muted">Reward: {formatG(b.reward)}</p>
+                <p className="mt-0.5 font-mono text-xs text-muted">Reward: {formatG(b.reward)}</p>
               </div>
 
               <div className="flex shrink-0 gap-2">

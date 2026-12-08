@@ -21,7 +21,7 @@ async function FeaturedCreatures() {
   return (
     <section className="space-y-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="heading text-lg">Creatures to Discover</h2>
+        <h2 className="heading text-xl">Creatures to Discover</h2>
         <Link
           href="/creatures"
           className="text-xs font-semibold text-sky-ink hover:underline"
@@ -44,7 +44,7 @@ export default function HomePage() {
       {/* Welcome banner */}
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-berry/40 bg-blush p-5">
         <div>
-          <h2 className="heading text-2xl">Welcome to Hunting Rainbows</h2>
+          <h2 className="heading text-3xl">Welcome to Hunting Rainbows</h2>
           <p className="text-xs font-semibold text-ink">
             Research mythical creatures, explore habitats, and take on active
             bounties.
@@ -64,7 +64,7 @@ export default function HomePage() {
 
       {/* Top 4 hunters */}
       <section className="space-y-3">
-        <h2 className="heading text-lg">Top Hunters</h2>
+        <h2 className="heading text-xl">Top Hunters</h2>
         <LeaderboardTable hunters={hunters.slice(0, 4)} />
       </section>
     </div>

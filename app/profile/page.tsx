@@ -18,16 +18,16 @@ export default function ProfilePage() {
     <div className="space-y-4">
       {/* Profile header */}
       <section className="panel flex flex-wrap items-center gap-4 p-4">
-        <Avatar size={64} />
+        <Avatar size={80} />
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="heading text-2xl">{h.name}</h2>
-            <span className="rounded-full bg-sky px-2 py-0.5 text-[10px] font-bold text-sky-ink">{h.title}</span>
+            <h2 className="heading text-3xl">{h.name}</h2>
+            <span className="rounded-full bg-sky px-2 py-0.5 text-xs font-bold text-sky-ink">{h.title}</span>
           </div>
-          <p className="text-[11px] text-ink">
+          <p className="text-sm text-ink">
             Member since {h.memberSince} • Preferred Region: {h.preferredRegion}
           </p>
-          <div className="mt-2 flex gap-6 text-[10px]">
+          <div className="mt-2 flex gap-6 text-xs">
             <div>
               <p className="font-bold">Virtual Currency</p>
               <p className="font-mono text-base text-ink">{formatG(h.balance)}</p>
@@ -48,7 +48,7 @@ export default function ProfilePage() {
               <span className="text-berry">{a.icon === "heart" ? "♥" : "★"}</span>
               <div>
                 <p className="text-xs font-bold text-berry">{a.title}</p>
-                <p className="text-[10px]">{a.detail}</p>
+                <p className="text-xs">{a.detail}</p>
               </div>
             </div>
           ))}
@@ -57,7 +57,7 @@ export default function ProfilePage() {
         <section className="card-dashed space-y-2 p-4">
           <h3 className="heading text-base">Hunt Statistics</h3>
           {stats.map((s) => (
-            <div key={s.label} className="flex justify-between rounded-xl border border-petal bg-blush px-3 py-1.5 text-[11px]">
+            <div key={s.label} className="flex justify-between rounded-xl border border-petal bg-blush px-3 py-1.5 text-sm">
               <span className="font-semibold">{s.label}</span>
               <span className="font-mono text-berry">{s.value}</span>
             </div>
@@ -66,7 +66,7 @@ export default function ProfilePage() {
       </div>
 
       <section className="space-y-2">
-        <h3 className="heading text-lg">Recent Hunts</h3>
+        <h3 className="heading text-xl">Recent Hunts</h3>
         <table className="table-hr">
           <thead>
             <tr>
@@ -83,7 +83,7 @@ export default function ProfilePage() {
                 <td className="font-bold">{getCreature(r.creatureSlug)?.name}</td>
                 <td className="text-berry">{r.bounty}</td>
                 <td className="text-right">
-                  <span className="rounded-full bg-leaf px-2 py-0.5 text-[10px] font-bold text-white">{r.status}</span>
+                  <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-white">{r.status}</span>
                 </td>
               </tr>
             ))}
