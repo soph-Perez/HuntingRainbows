@@ -4,8 +4,7 @@ import type { Hunter } from "@/lib/types";
 import { formatG } from "@/lib/format";
 
 type Props = {
-  hunters: Hunter[];
-  showClass?: boolean;
+  hunters: Pick<Hunter, "rank" | "name" | "guildClass" | "hunts" | "rewards">[];  showClass?: boolean;
   highlight?: string; 
 };
 
