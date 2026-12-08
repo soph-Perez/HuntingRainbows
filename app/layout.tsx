@@ -38,14 +38,14 @@ export default function RootLayout({
     >
       <body className="min-h-screen">
         <div className="scallop-edge" aria-hidden />
-        <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
-          <div className="space-y-4 rounded-3xl border border-petal bg-white p-4 shadow-sm sm:p-6">
+        <div className="mx-auto w-full px-3 py-6 sm:px-6">
+          <div className="space-y-6 rounded-3xl border border-petal bg-white p-4 shadow-sm sm:p-8">
             <SiteHeader />
             <Suspense fallback={<div className="h-12" />}>
               <NavBar />
             </Suspense>
 
-            <div className="grid gap-4 md:grid-cols-[200px_1fr]">
+            <div className="grid gap-6 md:grid-cols-[16.25rem_1fr]">
               <Suspense fallback={<div />}>
                 <Sidebar />
               </Suspense>

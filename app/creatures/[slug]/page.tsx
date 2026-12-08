@@ -39,7 +39,7 @@ async function CreatureDetail({ params }: Props) {
         ← Back to Creature Database
       </Link>
 
-      <article className="panel grid gap-4 p-4 sm:grid-cols-[220px_1fr]">
+      <article className="panel grid gap-4 p-4 sm:grid-cols-[13.75rem_1fr]">
         <div className="relative aspect-square overflow-hidden rounded-xl border border-petal">
           <FallbackImage
             src={creature.image}

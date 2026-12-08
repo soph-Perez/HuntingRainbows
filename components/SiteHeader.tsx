@@ -9,7 +9,7 @@ import ActiveBountyCount, { ActiveBountyFallback } from "./ActiveBountyCount";
 export default function SiteHeader() {
   return (
     <header className="space-y-3">
-      <div className="rainbow-bar rounded-full px-4 py-1 text-[11px] font-extrabold tracking-wide text-ink">
+      <div className="rainbow-bar rounded-full px-4 py-1 text-sm font-extrabold tracking-wide text-ink">
         HUNTING RAINBOWS
       </div>
 
@@ -24,8 +24,8 @@ export default function SiteHeader() {
         </div>
         <div className="flex flex-wrap items-end justify-between gap-2 px-5 py-4">
           <div>
-            <h1 className="heading text-3xl tracking-wide">HUNTING RAINBOWS</h1>
-            <p className="mt-1 text-xs font-semibold text-ink">
+            <h1 className="heading text-4xl tracking-wide">HUNTING RAINBOWS</h1>
+            <p className="mt-1 text-sm font-semibold text-ink">
               Mythical Creature Field Guide, Habitat Atlas &amp; Cozy Bounty
               Board
             </p>

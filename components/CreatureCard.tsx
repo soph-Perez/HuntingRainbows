@@ -15,8 +15,8 @@ export default function CreatureCard({ creature }: { creature: Creature }) {
 
       <div className="mt-2 flex-1 space-y-1">
         <RankBadge rank={creature.rank} />
-        <h3 className="font-display text-sm text-berry">{creature.name}</h3>
-        <p className="text-[11px] text-ink">Origin: {creature.origin}</p>
+        <h3 className="font-display text-base text-berry">{creature.name}</h3>
+        <p className="text-sm text-ink">Origin: {creature.origin}</p>
       </div>
 
       <Link href={`/creatures/${creature.slug}`} className="btn-primary mt-2 self-end">

@@ -6,7 +6,7 @@
 import { getActiveBountyCount } from "@/lib/queries";
 
 const pill =
-  "rounded-full border border-petal bg-blush px-3 py-0.5 text-[10px] font-semibold text-berry";
+  "rounded-full border border-petal bg-blush px-3 py-0.5 text-xs font-semibold text-berry";
 
 export default async function ActiveBountyCount() {
   const count = await getActiveBountyCount();

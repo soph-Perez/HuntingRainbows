@@ -16,21 +16,27 @@
   --font-display: var(--font-grandstander), "Comic Sans MS", cursive;
   --font-sans: var(--font-nunito), system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --container-8xl: 88rem; /*Tailwind stops at 7xl*/
 }
 
 /* Page Background */
+html {
+  font-size: clamp(1rem, 0.35rem + 0.75vw, 1.5rem);
+}
+
 body {
   background-color: #fde6ee;
-  background-image: radial-gradient(#f7c8d7 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-image: radial-gradient(#f7c8d7 0.0625rem, transparent 0.0625rem);
+  background-size: 0.875rem 0.875rem;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
 .scallop-edge {
-  height: 10px;
-  background: radial-gradient(circle at 10px 0, #f6bfd1 9px, transparent 10px) repeat-x;
-  background-size: 20px 10px;
+  height: 0.625rem;
+  background: radial-gradient(circle at 0.625rem 0, #f6bfd1 0.5625rem, transparent 0.625rem) repeat-x;
+  background-size: 1.25rem 0.625rem;
 }
 
 button:disabled {
@@ -53,7 +59,7 @@ button:disabled {
     background-image:
       linear-gradient(90deg, rgba(242, 191, 208, 0.45) 50%, transparent 50%),
       linear-gradient(rgba(242, 191, 208, 0.45) 50%, transparent 50%);
-    background-size: 12px 12px;
+    background-size: 0.75rem 0.75rem;
   }
 
   .rainbow-bar {
@@ -71,15 +77,15 @@ button:disabled {
 
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-berry px-4 py-1.5 text-xs font-bold text-white transition hover:bg-berry-dark;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-berry px-5 py-2 text-sm font-bold text-white transition hover:bg-berry-dark;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center rounded-full border border-dashed border-berry/50 bg-white px-4 py-1.5 text-xs font-bold text-berry transition hover:bg-blush;
+    @apply inline-flex items-center justify-center rounded-full border border-dashed border-berry/50 bg-white px-5 py-2 text-sm font-bold text-berry transition hover:bg-blush;
   }
 
   /* Pills*/
   .pill {
-    @apply inline-flex items-center justify-center rounded-full border border-petal bg-white px-3 py-1 text-xs font-semibold text-ink transition hover:bg-blush-deep;
+    @apply inline-flex items-center justify-center rounded-full border border-petal bg-white px-4 py-1.5 text-sm font-semibold text-ink transition hover:bg-blush-deep;
   }
   .pill-active {
     @apply border-berry bg-berry text-white hover:bg-berry-dark;
@@ -87,21 +93,21 @@ button:disabled {
 
   /* Form controls */
   .field {
-    @apply w-full rounded-full border border-petal bg-white px-3 py-1.5 text-xs text-ink outline-none placeholder:text-muted/70 focus:border-berry;
+    @apply w-full rounded-full border border-petal bg-white px-4 py-2 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-berry;
   }
   .field-label {
-    @apply mb-1 block text-[11px] font-bold text-ink;
+    @apply mb-1 block text-xs font-bold text-ink;
   }
 
   /* Data tables (home, leaderboard, profile) */
   .table-hr {
-    @apply w-full overflow-hidden rounded-2xl border border-petal bg-white text-xs;
+    @apply w-full overflow-hidden rounded-2xl border border-petal bg-white text-sm;
   }
   .table-hr th {
-    @apply bg-blush-deep px-4 py-2.5 text-left font-bold text-ink;
+    @apply bg-blush-deep px-5 py-3 text-left font-bold text-ink;
   }
   .table-hr td {
-    @apply border-t border-blush-deep px-4 py-2.5;
+    @apply border-t border-blush-deep px-5 py-3;
   }
 
   .heading {

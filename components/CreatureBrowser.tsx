@@ -50,12 +50,12 @@ export default function CreatureBrowser({ creatures, regions }: Props) {
       <section className="panel p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="heading text-2xl">Creature Database</h2>
-            <p className="text-[11px] text-ink">
+            <h2 className="heading text-3xl">Creature Database</h2>
+            <p className="text-sm text-ink">
               Browse, search, and filter documented mythical creatures across all regions.
             </p>
           </div>
-          <p className="font-mono text-[10px] text-muted">
+          <p className="font-mono text-xs text-muted">
             Showing {visible.length} of {results.length} entries
           </p>
         </div>
